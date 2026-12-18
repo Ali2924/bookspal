@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الكتب الإلكترونية - فلسطين-قطاع غزة</title>
+    
+    <!-- استدعاء خط Cairo من Google Fonts لدعم اللغة العربية بأناقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- إعدادات ألوان وخطوط Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تحسينات إضافية للحركة والتمرير */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        /* تأثير انتقالي لشريط الصور المتحرك */
+        .carousel-slide {
+            transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
+        }
+
+        /* إخفاء شريط التمرير في أزرار التصنيفات على الجوال مع إبقاء التمرير فعالاً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* حركة الشريط النصي المتحرك المتواصل باللغة العربية */
+        @keyframes rtl-marquee {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .animate-quote-ticker {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            animation: rtl-marquee 22s linear infinite;
+            will-change: transform;
+        }
+
+        .quote-ticker-wrapper:hover .animate-quote-ticker {
+            animation-play-state: paused;
+        }
+
+        @media (max-width: 640px) {
+            .animate-quote-ticker {
+                animation-duration: 16s;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-amber-500 selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Navbar) ==================== -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار واسم المكتبة -->
+                <div class="flex items-center gap-3">
+                    <a href="#" class="shrink-0 group">
+                        <img 
+                            src="https://up6.cc/2026/12/179740957236651.jpeg" 
+                            onerror="this.src='https://placehold.co/100x100/0f172a/fbbf24?text=شعار'"
+                            alt="شعار بوابة الكتب الإلكترونية" 
+                            class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-amber-400 shadow-md group-hover:scale-105 transition-transform duration-300 bg-white"
+                        >
+                    </a>
+                    <div class="min-w-0">
+                        <a href="#" class="block text-sm sm:text-lg lg:text-xl font-extrabold tracking-wide text-white hover:text-amber-400 transition leading-tight sm:leading-snug">
+                            بوابة الكتب الإلكترونية <span class="text-amber-400 block sm:inline">- فلسطين-قطاع غزة</span>
+                        </a>
+                        <p class="text-xs text-slate-400 hidden sm:block">منصة المعرفة والكتب الإلكترونية للطلاب</p>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل + عداد الزوار + زر المشاركة -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- رابط أنشطة الطلاب -->
+                    <a href="#student-activities" class="text-slate-200 hover:text-amber-400 font-bold text-xs sm:text-sm md:text-base transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800/60">
+                        <i class="fa-solid fa-camera-retro text-amber-400 text-xs sm:text-sm"></i>
+                        <span>أنشطة الطلاب</span>
+                    </a>
+
+                    <!-- رابط من نحن -->
+                    <a href="#about-us" class="text-slate-200 hover:text-amber-400 font-bold text-xs sm:text-sm md:text-base transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-800/60">
+                        <i class="fa-solid fa-circle-info text-amber-400 text-xs sm:text-sm"></i>
+                        <span>من نحن</span>
+                    </a>
+
+                    <!-- عداد الزوار المدمج -->
+                    <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-3.5 py-1.5 rounded-full text-sm shadow-inner" title="إجمالي عدد زيارات الطلاب">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <i class="fa-solid fa-eye text-amber-400 text-xs"></i>
+                        <span class="text-slate-300 hidden md:inline">الزوار:</span>
+                        <span id="visitor-count" class="font-bold text-white tracking-wider">...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1.5 شريط المقولة المتحرك (Animated Quote Ticker) ==================== -->
+    <div class="quote-ticker-wrapper bg-gradient-to-l from-navy-950 via-navy-900 to-navy-950 text-white border-b border-amber-500/40 py-2.5 overflow-hidden relative z-30 shadow-md" dir="rtl">
+        <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+            <!-- شارة جانبية ثابتة -->
+            <span class="shrink-0 inline-flex items-center gap-1.5 bg-amber-500 text-navy-950 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full shadow z-10">
+                <i class="fa-solid fa-quote-right"></i>
+                <span>إضاءة قرائية</span>
+            </span>
+
+            <!-- مسار النص المتحرك -->
+            <div class="overflow-hidden flex-1 relative">
+                <div class="animate-quote-ticker gap-4 text-sm sm:text-base md:text-lg font-extrabold tracking-wide">
+                    <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                    <span class="text-amber-300">« القراءة تصنع الإنسان والإنسان يصنع الحضارة »</span>
+                    <span class="text-white/90 font-bold">- محمد بن راشد آل مكتوم</span>
+                    <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. قسم الغلاف الرئيسي (Hero Section) ==================== -->
+    <section class="relative bg-slate-900 text-white overflow-hidden min-h-[540px] sm:min-h-[620px] flex items-center">
+        <!-- صورة الغلاف الخلفية بوضوح تام وإشراقها الكامل -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://up6.cc/2026/12/179740913706241.jpeg" 
+                onerror="this.src='https://placehold.co/1920x800/0f172a/fbbf24?text=المكتبة+الرقمية+التعليمية'"
+                alt="غلاف المكتبة الرقمية - العلم رغم التحديات" 
+                class="w-full h-full object-cover object-center opacity-100 brightness-105 contrast-105"
+            >
+            <!-- تدرج لوني خفيف جداً عند الحافة السفلية فقط للدمج السلس مع شريط الصور المتحرك -->
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+        </div>
+
+        <!-- محتوى الغلاف داخل بطاقة زجاجية شفافة على اليمين لإبقاء منتصف الصورة والفتاة مكشوفين تماماً -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+            <div class="max-w-xl bg-navy-950/55 backdrop-blur-md border border-white/25 rounded-3xl p-6 sm:p-9 shadow-2xl text-right">
+                <div class="flex items-center gap-4 mb-5">
+                    <img 
+                        src="https://up6.cc/2026/12/179740957236651.jpeg" 
+                        onerror="this.src='https://placehold.co/120x120/0f172a/fbbf24?text=شعار'"
+                        alt="شعار المبادرة والمكتبة" 
+                        class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-amber-400 shadow-lg shrink-0 bg-white"
+                    >
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold shadow-sm">
+                        <i class="fa-solid fa-sparkles"></i>
+                        بوابتك نحو التعلم الذاتي والمعرفة المفتوحة
+                    </span>
+                </div>
+                
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-4 text-white drop-shadow">
+                    اكتشف عالماً من <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 to-amber-500">الكتب الإلكترونية</span> والمصادر التعليمية
+                </h1>
+                
+                <p class="text-sm sm:text-base lg:text-lg text-slate-100 mb-7 leading-relaxed drop-shadow-sm">
+                    مجموعة مختارة بعناية من أفضل الكتب الرقمية والمراجع العلمية والبرمجية، متاحة مجاناً لتطوير مهاراتك وتوسيع آفاقك المعرفية في أي وقت ومن أي مكان.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <a href="#books-section" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-navy-950 font-extrabold text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        تصفح الكتب الآن
+                    </a>
+                    <a href="#featured-slider" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-base transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-images text-amber-400"></i>
+                        معرض الصور المتحرك
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. شريط الصور المتحرك (Animated Carousel) ==================== -->
+    <section id="featured-slider" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 mb-16">
+        <!-- ترويسة توضيحية لشريط الصور المتحرك -->
+        <div class="bg-navy-900 text-white px-6 py-4 rounded-t-3xl border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                    <i class="fa-solid fa-images"></i>
+                </span>
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">معرض الصور والإصدارات المميزة</h2>
+                    <p class="text-xs text-slate-400">شريط متحرك يعرض أبرز الأقسام والمجموعات المعرفية</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-slate-800 text-amber-400 px-3 py-1 rounded-full border border-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    عرض تلقائي
+                </span>
+                <span id="carousel-counter" class="text-xs sm:text-sm font-bold bg-amber-500 text-navy-950 px-3.5 py-1 rounded-full shadow">
+                    1 / 6
+                </span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-b-3xl shadow-xl border-x border-b border-slate-200/80 overflow-hidden">
+            <div class="relative h-[340px] sm:h-[420px] md:h-[460px] w-full bg-navy-900" id="carousel-container">
+                <!-- سيتم حقن شرائح الصور الـ 6 المتحركة هنا تلقائياً عبر JavaScript -->
+                <div id="carousel-slides" class="w-full h-full relative"></div>
+
+                <!-- أزرار التنقل (التالي / السابق) -->
+                <button onclick="prevSlide()" aria-label="الشريحة السابقة" class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-navy-950 flex items-center justify-center transition shadow-lg">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button onclick="nextSlide()" aria-label="الشريحة التالية" class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-navy-950 flex items-center justify-center transition shadow-lg">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- مؤشرات الشرائح السفلية (Dots) -->
+                <div id="carousel-indicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-navy-950/60 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. قسم الكتب الإلكترونية والروابط (E-Books Grid) ==================== -->
+    <main id="books-section" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full">
+        
+        <!-- رأس القسم + شريط البحث -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 flex items-center gap-3">
+                    <span class="w-2 h-8 bg-amber-500 rounded-full inline-block"></span>
+                    مكتبة الكتب والمراجع الرقمية
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">اختر التصنيف المناسب أو ابحث باسم الكتاب للوصول إلى رابط التحميل المباشر.</p>
+            </div>
+
+            <!-- مربع البحث الفوري -->
+            <div class="relative w-full md:w-80">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="ابحث عن عنوان كتاب أو موضوع..." 
+                    class="w-full pl-4 pr-11 py-3 rounded-2xl bg-white border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition shadow-sm text-sm"
+                >
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            </div>
+        </div>
+
+        <!-- أزرار التصفية حسب التصنيف (Categories Filter) -->
+        <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+            <!-- يتم توليد الأزرار ديناميكياً بناءً على تصنيفات الكتب -->
+        </div>
+
+        <!-- شبكة عرض البطاقات (Cards Grid) -->
+        <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+            <!-- سيتم توليد بطاقات الكتب هنا عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-book-skull"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">عذراً، لم يتم العثور على كتب مطابقة</h3>
+            <p class="text-slate-500 text-sm mb-6">جرب البحث بكلمات أخرى أو اختر "الكل" لعرض جميع الكتب المتاحة.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 bg-navy-900 text-white rounded-xl text-sm font-semibold hover:bg-navy-800 transition">
+                عرض جميع الكتب
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== 4.2 قسم أنشطة الطلاب ومبادرة تحدي القراءة (Student Activities Carousel) ==================== -->
+    <section id="student-activities" class="py-16 sm:py-20 bg-navy-950 text-white relative overflow-hidden border-t border-slate-800">
+        <!-- إضاءات خلفية زخرفية -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- عنوان القسم -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold mb-3">
+                        <i class="fa-solid fa-award"></i>
+                        توثيق الفعاليات الثقافية والقرائية
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 bg-amber-500 rounded-full inline-block"></span>
+                        أنشطة الطلاب ومبادرة تحدي القراءة
+                    </h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base max-w-2xl">
+                        لقطات توثق تفاعل طلابنا المبدعين ومشاركتهم الفاعلة في جلسات القراءة والمناقشة الثقافية. انقر على أي صورة لتكبيرها.
+                    </p>
+                </div>
+
+                <!-- عداد شرائح الأنشطة وحالة التشغيل -->
+                <div class="flex items-center gap-3 self-start md:self-end">
+                    <span id="activities-status-badge" class="inline-flex items-center gap-1.5 text-xs bg-slate-900 text-emerald-400 px-3.5 py-1.5 rounded-full border border-slate-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        يتحرك تلقائياً
+                    </span>
+                    <span id="activities-counter" class="text-sm font-extrabold bg-amber-500 text-navy-950 px-4 py-1.5 rounded-full shadow-lg">
+                        1 / 5
+                    </span>
+                </div>
+            </div>
+
+            <!-- حاوية شريط صور أنشطة الطلاب المتحرك -->
+            <div id="activities-carousel-wrapper" class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-700/80 bg-navy-900 group">
+                <div id="activities-slides" class="relative h-[360px] sm:h-[480px] md:h-[560px] w-full">
+                    <!-- سيتم حقن شرائح أنشطة الطلاب الـ 5 هنا تلقائياً -->
+                </div>
+
+                <!-- زر التنقل لليمين (السابق) -->
+                <button onclick="prevActivitySlide()" aria-label="النشاط السابق" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-navy-950/80 hover:bg-amber-500 text-white hover:text-navy-950 border border-white/20 flex items-center justify-center transition shadow-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-chevron-right text-base sm:text-lg"></i>
+                </button>
+
+                <!-- زر التنقل لليسار (التالي) -->
+                <button onclick="nextActivitySlide()" aria-label="النشاط التالي" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-navy-950/80 hover:bg-amber-500 text-white hover:text-navy-950 border border-white/20 flex items-center justify-center transition shadow-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-chevron-left text-base sm:text-lg"></i>
+                </button>
+
+                <!-- مؤشرات النقاط السفلية (5 نقاط) -->
+                <div id="activities-indicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 bg-navy-950/75 backdrop-blur-md px-4 py-2 rounded-full border border-white/15"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تكبير الصور المنبثقة (Lightbox Modal) -->
+    <div id="image-lightbox" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden bg-navy-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8">
+        <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <!-- زر الإغلاق -->
+            <button onclick="closeLightbox()" aria-label="إغلاق نافذة العرض" class="self-end mb-3 w-11 h-11 rounded-full bg-white/10 hover:bg-amber-500 text-white hover:text-navy-950 flex items-center justify-center transition text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <!-- الصورة المكبرة -->
+            <div class="w-full bg-navy-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
+                <img id="lightbox-img" src="" alt="صورة مكبرة لنشاط الطلاب" class="w-full max-h-[75vh] object-contain mx-auto bg-black/40">
+                <div class="p-4 sm:p-5 bg-navy-900 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+                    <div>
+                        <h4 id="lightbox-title" class="text-lg sm:text-xl font-extrabold text-amber-400"></h4>
+                        <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+                    </div>
+                    <span id="lightbox-badge" class="shrink-0 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4.5 قسم من نحن (About Us) ==================== -->
+    <section id="about-us" class="relative py-16 sm:py-20 bg-gradient-to-b from-slate-50 to-slate-100/90 border-t border-slate-200/80 overflow-hidden">
+        <!-- عناصر زخرفية خفيفة في الخلفية -->
+        <div class="absolute top-0 right-0 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-navy-900/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- عنوان القسم -->
+            <div class="text-center mb-10">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-500/30 text-xs sm:text-sm font-bold mb-3">
+                    <i class="fa-solid fa-landmark"></i>
+                    الإشراف والتنسيق
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900">
+                    من <span class="text-amber-600">نحن</span>
+                </h2>
+                <div class="w-20 h-1.5 bg-gradient-to-l from-amber-400 to-amber-600 rounded-full mx-auto mt-3"></div>
+            </div>
+
+            <!-- البطاقة الرئيسية لقسم من نحن -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+                <!-- الشريط العلوي للبطاقة باللون الأزرق الداكن والذهبي -->
+                <div class="bg-gradient-to-l from-navy-950 via-navy-900 to-navy-800 px-6 sm:px-10 py-8 sm:py-10 text-center text-white relative">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full mx-auto mb-5 p-1 bg-gradient-to-br from-amber-300 via-amber-500 to-amber-600 shadow-xl shadow-amber-500/25 transform hover:scale-105 transition-transform duration-300">
+                        <img 
+                            src="https://up6.cc/2026/12/179740957236651.jpeg" 
+                            onerror="this.src='https://placehold.co/150x150/0f172a/fbbf24?text=شعار'"
+                            alt="الشعار الرسمي" 
+                            class="w-full h-full rounded-full object-cover bg-white"
+                        >
+                    </div>
+                    
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-400 tracking-wide mb-3">
+                        أ- عصام يوسف
+                    </h3>
+                    
+                    <div class="space-y-2.5 max-w-xl mx-auto mt-4">
+                        <p class="inline-flex items-center justify-center gap-2.5 text-base sm:text-xl font-bold text-white bg-white/10 border border-white/15 px-5 py-2.5 rounded-2xl w-full sm:w-auto">
+                            <i class="fa-solid fa-palette text-amber-400"></i>
+                            <span>رئيس قسم النشاط الثقافي والفني</span>
+                        </p>
+                        
+                        <p class="inline-flex items-center justify-center gap-2.5 text-base sm:text-xl font-bold text-slate-100 bg-amber-500/15 border border-amber-400/30 px-5 py-2.5 rounded-2xl w-full sm:w-auto">
+                            <i class="fa-solid fa-book-open-reader text-amber-400"></i>
+                            <span>منسق مبادرة تحدي القراءة في قطاع غزة</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- الجزء السفلي الخاص بالتصميم -->
+                <div class="bg-slate-50/90 px-6 sm:px-10 py-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+                    <span class="w-9 h-9 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-pen-nib text-sm"></i>
+                    </span>
+                    <p class="text-base sm:text-lg font-extrabold text-navy-900 tracking-wide">
+                        تصميم : <span class="text-amber-600">أشرف شاهين</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. التذييل (Footer) ==================== -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <img 
+                        src="https://up6.cc/2026/12/179740957236651.jpeg" 
+                        onerror="this.src='https://placehold.co/80x80/0f172a/fbbf24?text=شعار'"
+                        alt="شعار بوابة الكتب الإلكترونية" 
+                        class="w-10 h-10 rounded-full object-cover border-2 border-amber-400 shadow bg-white"
+                    >
+                    <span class="text-white font-bold text-base sm:text-lg">بوابة الكتب الإلكترونية - فلسطين-قطاع غزة</span>
+                </div>
+
+                <p class="text-sm text-center md:text-right">
+                    تم التصميم خصيصاً لدعم الطلاب وتسهيل الوصول للمعرفة الرقمية.
+                </p>
+
+                <!-- نسخة إضافية من عداد الزوار في التذييل -->
+                <div class="text-xs bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-chart-simple text-amber-400"></i>
+                    <span>عدد الزيارات المسجلة:</span>
+                    <strong id="footer-visitor-count" class="text-white text-sm">...</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         قسم البرمجة والبيانات (JavaScript)
+         ملاحظة هامة للمعلم: يمكنك تعديل الصور والروابط والنصوص من القوائم أدناه فقط!
+    ========================================================================== -->
+    <script>
+        /**
+         * =====================================================================
+         * 1. بيانات شريط الصور المتحرك (Carousel Slides - 6 صور متنوعة)
+         * لتغيير أي صورة أو نص أو رابط في الشريط المتحرك، قم بتعديل القيم أدناه:
+         * - image: رابط الصورة
+         * - badge: الشارة الصغيرة أعلى العنوان
+         * - title: العنوان الرئيسي للشريحة
+         * - subtitle: الوصف أو الاقتباس
+         * - link: الرابط عند الضغط على زر الشريحة
+         * =====================================================================
+         */
+        const CAROUSEL_DATA = [
+            {
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+                badge: "1 • العلوم والتكنولوجيا",
+                title: "مكتبة العلوم والتكنولوجيا الرقمية",
+                subtitle: "اكتشف أحدث المراجع والكتب العلمية في الحوسبة الحديثة والابتكار التقني للطلاب.",
+                link: "#books-section"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80",
+                badge: "2 • البرمجة والذكاء الاصطناعي",
+                title: "موسوعة البرمجة والذكاء الاصطناعي للطلاب",
+                subtitle: "تعلم لغات البرمجة وتطوير الويب وتطبيقات الذكاء الاصطناعي خطوة بخطوة بأسلوب تطبيقي.",
+                link: "#books-section"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=80",
+                badge: "3 • الأدب والثقافة",
+                title: "ركن الكتب الثقافية والأدب العربي",
+                subtitle: "مختارات أدبية وثقافية رفيعة تنمي الذائقة اللغوية وتثري الفكر الإبداعي.",
+                link: "#books-section"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1400&q=80",
+                badge: "4 • الرياضيات والفيزياء",
+                title: "أساسيات الرياضيات والعلوم التطبيقية",
+                subtitle: "تبسيط القوانين العلمية والمعادلات الرياضية عبر شروحات مصورة وأمثلة عملية.",
+                link: "#books-section"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+                badge: "5 • الأمن السيبراني",
+                title: "المهارات الرقمية وأمن المعلومات",
+                subtitle: "دليلك الشامل لحماية البيانات والخصوصية الرقمية والتعامل الآمن مع الإنترنت.",
+                link: "#books-section"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1400&q=80",
+                badge: "6 • المعرفة العامة",
+                title: "قصص وموسوعات المعرفة العامة للناشئة",
+                subtitle: "رحلة ممتعة في عالم الاكتشافات والتاريخ والعلوم الإنسانية لتوسيع آفاق القراءة.",
+                link: "#books-section"
+            }
+        ];
+
+        /**
+         * =====================================================================
+         * 2. قائمة الكتب الإلكترونية والروابط (E-Books List)
+         * لإضافة كتاب جديد أو تعديل كتاب موجود:
+         * انسخ أحد الأقواس { ... } وغيّر البيانات بداخله:
+         * - title: اسم الكتاب
+         * - category: التصنيف (مثال: "البرمجة"، "العلوم"، "الأدب"، "مهارات رقمية")
+         * - author: اسم المؤلف أو المصدر
+         * - description: وصف مختصر للكتاب
+         * - cover: رابط صورة غلاف الكتاب
+         * - url: رابط تحميل أو قراءة الكتاب (مثال: رابط Google Drive أو موقع الكتاب)
+         * =====================================================================
+         */
+        const EBOOKS_DATA = [
+            {
+                id: 1,
+                title: "مدخل إلى عالم البرمجة وتطوير الويب",
+                category: "البرمجة",
+                author: "د. أحمد المنصور",
+                description: "دليل عملي مبسط يشرح أساسيات بناء مواقع الإنترنت باستخدام HTML و CSS خطوة بخطوة للمبتدئين.",
+                cover: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.noor-book.com/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 2,
+                title: "أساسيات الذكاء الاصطناعي وتعلم الآلة",
+                category: "مهارات رقمية",
+                author: "م. سارة العتيبي",
+                description: "تعرف على مفاهيم الذكاء الاصطناعي وكيفية توظيف أدواته الحديثة في الدراسة والبحث العلمي.",
+                cover: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.hindawi.org/books/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 3,
+                title: "مبادئ الفيزياء الحديثة وتطبيقاتها",
+                category: "العلوم",
+                author: "أ.د. محمود الشافعي",
+                description: "مرجع علمي مبسط لطلاب المرحلة الثانوية والجامعية لفهم قوانين الطبيعة والطاقة بأسلوب شيق.",
+                cover: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.hindawi.org/books/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 4,
+                title: "روائع الأدب العربي والبيان",
+                category: "الأدب",
+                author: "مختارات أدبية",
+                description: "مجموعة مختارة من أجمل النصوص الأدبية والقصص التي تثري الحصيلة اللغوية وتنمي الذائقة الفنية.",
+                cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.hindawi.org/books/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 5,
+                title: "الخوارزميات وهياكل البيانات بلغة بايثون",
+                category: "البرمجة",
+                author: "م. طارق الزهراني",
+                description: "كتاب تطبيقي يعلمك التفكير المنطقي وحل المشكلات البرمجية باستخدام لغة Python.",
+                cover: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.noor-book.com/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 6,
+                title: "الأمن السيبراني وحماية البيانات الشخصية",
+                category: "مهارات رقمية",
+                author: "مركز التوعية الرقمية",
+                description: "كيف تحمي حساباتك وبياناتك على الإنترنت من الاختراق والهندسة الاجتماعية بأسلوب سهل.",
+                cover: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.noor-book.com/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 7,
+                title: "رحلة في أعماق الفضاء وعلم الفلك",
+                category: "العلوم",
+                author: "د. ليلى الحسن",
+                description: "استكشف أسرار المجرات والكواكب والنجوم مع صور توضيحية ومعلومات علمية موثقة.",
+                cover: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.hindawi.org/books/" // استبدل هذا الرابط برابط كتابك الخاص
+            },
+            {
+                id: 8,
+                title: "مهارات التفوق الدراسي وإدارة الوقت",
+                category: "تطوير الذات",
+                author: "د. خالد السالم",
+                description: "استراتيجيات عملية للمذاكرة الفعالة، التركيز، والتغلب على قلق الاختبارات للطلاب.",
+                cover: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
+                url: "https://www.noor-book.com/" // استبدل هذا الرابط برابط كتابك الخاص
+            }
+        ];
+
+        /**
+         * =====================================================================
+         * 2.5 بيانات شريط صور أنشطة الطلاب ومبادرة تحدي القراءة (5 صور)
+         * =====================================================================
+         */
+        const STUDENT_ACTIVITIES_DATA = [
+            {
+                image: "https://up6.cc/2026/12/179734551608911.png",
+                badge: "نشاط 1 • مبادرة تحدي القراءة",
+                title: "جلسات القراءة التفاعلية وتلخيص الكتب",
+                description: "مشاركة متميزة لطلابنا في قراءة الكتب وتدوين الأفكار الرئيسية ضمن فعاليات تحدي القراءة."
+            },
+            {
+                image: "https://up6.cc/2026/11/179534347195812.png",
+                badge: "نشاط 2 • النشاط الثقافي والفني",
+                title: "حلقات النقاش الأدبي وتبادل المعرفة",
+                description: "تفاعل الطلاب في مناقشة محتوى الكتب المقروءة وتنمية مهارات الحوار والتعبير."
+            },
+            {
+                image: "https://up6.cc/2026/11/17953434719271.png",
+                badge: "نشاط 3 • ورش القراءة الإبداعية",
+                title: "تعزيز شغف المطالعة والبحث لدى الطلاب",
+                description: "جانب من الأنشطة الطلابية الهادفة إلى غرس حب الكتاب وبناء جيل قارئ ومبدع."
+            },
+            {
+                image: "https://up6.cc/2026/11/1795343471983.png",
+                badge: "نشاط 4 • تحدي القراءة في قطاع غزة",
+                title: "إصرار وتفوق طلابنا في المحافل الثقافية",
+                description: "نماذج مشرفة من طلابنا المشاركين في تصفيات وفعاليات مبادرة تحدي القراءة."
+            },
+            {
+                image: "https://up6.cc/2026/12/179734541853391.png",
+                badge: "نشاط 5 • تكريم وتشجيع القراء",
+                title: "احتفاء بإنجازات الطلاب في القراءة والمطالعة",
+                description: "لقطات توثق روح التنافس الإيجابي والإبداع الثقافي بين الطلاب المشاركين."
+            }
+        ];
+
+        // =====================================================================
+        // 3. منطق تشغيل شريط الصور المتحرك (Carousel Logic)
+        // =====================================================================
+        let currentSlide = 0;
+        let slideInterval;
+
+        function initCarousel() {
+            const slidesContainer = document.getElementById('carousel-slides');
+            const indicatorsContainer = document.getElementById('carousel-indicators');
+            const counterEl = document.getElementById('slide-counter');
+            
+            slidesContainer.innerHTML = '';
+            indicatorsContainer.innerHTML = '';
+            if (counterEl) counterEl.textContent = `1 / ${CAROUSEL_DATA.length}`;
+
+            CAROUSEL_DATA.forEach((slide, index) => {
+                // إنشاء عنصر الشريحة
+                const slideEl = document.createElement('div');
+                slideEl.className = `carousel-slide absolute inset-0 w-full h-full ${index === 0 ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 scale-105 pointer-events-none'}`;
+                slideEl.innerHTML = `
+                    <img src="${slide.image}" 
+                         onerror="this.src='https://placehold.co/1400x500/1e293b/fbbf24?text=${encodeURIComponent(slide.title)}'" 
+                         alt="${slide.title}" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent"></div>
+                    <div class="absolute bottom-12 sm:bottom-14 right-0 left-0 px-16 sm:px-24 text-white max-w-4xl">
+                        <span class="inline-block px-3.5 py-1 rounded-lg bg-amber-500 text-navy-950 text-xs sm:text-sm font-extrabold mb-3 shadow-md">
+                            ${slide.badge}
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 leading-snug drop-shadow">
+                            ${slide.title}
+                        </h3>
+                        <p class="text-slate-100 text-sm sm:text-base md:text-lg mb-5 line-clamp-2 drop-shadow">
+                            ${slide.subtitle}
+                        </p>
+                        <a href="${slide.link}" class="inline-flex items-center gap-2 bg-white/15 hover:bg-amber-500 text-white hover:text-navy-950 backdrop-blur-md border border-white/30 hover:border-amber-500 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base transition">
+                            <span>استكشف المجموعة</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+                `;
+                slidesContainer.appendChild(slideEl);
+
+                // إنشاء مؤشر النقطة (Dot)
+                const dotEl = document.createElement('button');
+                dotEl.setAttribute('aria-label', `الانتقال للشريحة ${index + 1}`);
+                dotEl.className = `h-2.5 rounded-full transition-all duration-300 ${index === 0 ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/50 hover:bg-white'}`;
+                dotEl.onclick = () => goToSlide(index);
+                indicatorsContainer.appendChild(dotEl);
+            });
+
+            startAutoSlide();
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('#carousel-slides .carousel-slide');
+            const dots = document.querySelectorAll('#carousel-indicators button');
+            const counterEl = document.getElementById('carousel-counter');
+            
+            if (!slides.length) return;
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            if (counterEl) {
+                counterEl.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.className = 'h-2.5 w-8 rounded-full bg-amber-400 transition-all duration-300';
+                } else {
+                    dot.className = 'h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300';
+                }
+            });
+
+            resetAutoSlide();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 4000); // التبديل التلقائي كل 4 ثوانٍ
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        // =====================================================================
+        // 3.5 منطق تشغيل شريط صور أنشطة الطلاب + نافذة التكبير (Lightbox)
+        // =====================================================================
+        let currentActivitySlide = 0;
+        let activitySlideInterval;
+
+        function initActivitiesCarousel() {
+            const slidesContainer = document.getElementById('activities-slides');
+            const indicatorsContainer = document.getElementById('activities-indicators');
+            const wrapper = document.getElementById('activities-carousel-wrapper');
+            const counterEl = document.getElementById('activities-counter');
+
+            if (!slidesContainer || !indicatorsContainer) return;
+
+            slidesContainer.innerHTML = '';
+            indicatorsContainer.innerHTML = '';
+            if (counterEl) counterEl.textContent = `1 / ${STUDENT_ACTIVITIES_DATA.length}`;
+
+            STUDENT_ACTIVITIES_DATA.forEach((item, index) => {
+                // إنشاء الشريحة مع إمكانية النقر لتكبير الصورة كاملة
+                const slideEl = document.createElement('div');
+                slideEl.className = `carousel-slide absolute inset-0 w-full h-full cursor-zoom-in ${index === 0 ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 scale-105 pointer-events-none'}`;
+                slideEl.onclick = () => openLightbox(index);
+                slideEl.innerHTML = `
+                    <!-- خلفية ضبابية ناعمة من نفس الصورة لملء الإطار بأناقة دون قص تفاصيل الصورة الأصلية -->
+                    <img src="${item.image}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110">
+                    
+                    <!-- الصورة الأصلية كاملة بوضوح عالٍ -->
+                    <img src="${item.image}" 
+                         onerror="this.src='https://placehold.co/1200x600/0f172a/fbbf24?text=${encodeURIComponent(item.title)}'" 
+                         alt="${item.title}" 
+                         class="relative z-10 w-full h-full object-contain pb-24 sm:pb-28 pt-4 px-4 transition-transform duration-500 group-hover:scale-[1.01]">
+                    
+                    <!-- تدرج سفلي للنصوص -->
+                    <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-navy-950 via-navy-950/90 to-transparent z-20"></div>
+                    
+                    <!-- تفاصيل النشاط وزر التكبير -->
+                    <div class="absolute bottom-12 sm:bottom-14 right-0 left-0 px-6 sm:px-20 z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div class="max-w-3xl text-right">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-amber-500 text-navy-950 text-xs font-extrabold mb-2 shadow">
+                                ${item.badge}
+                            </span>
+                            <h3 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white leading-snug">
+                                ${item.title}
+                            </h3>
+                            <p class="text-slate-200 text-xs sm:text-sm md:text-base mt-1 line-clamp-2">
+                                ${item.description}
+                            </p>
+                        </div>
+                        <button type="button" onclick="event.stopPropagation(); openLightbox(${index})" class="self-start sm:self-end shrink-0 inline-flex items-center gap-2 bg-white/15 hover:bg-amber-500 text-white hover:text-navy-950 border border-white/25 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold backdrop-blur-md transition">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>تكبير الصورة</span>
+                        </button>
+                    </div>
+                `;
+                slidesContainer.appendChild(slideEl);
+
+                // إنشاء مؤشر النقطة (5 نقاط)
+                const dotEl = document.createElement('button');
+                dotEl.setAttribute('aria-label', `عرض نشاط رقم ${index + 1}`);
+                dotEl.className = `h-2.5 rounded-full transition-all duration-300 ${index === 0 ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/50 hover:bg-white'}`;
+                dotEl.onclick = (e) => {
+                    e.stopPropagation();
+                    goToActivitySlide(index);
+                };
+                indicatorsContainer.appendChild(dotEl);
+            });
+
+            // إيقاف الحركة التلقائية مؤقتاً عند تمرير الفأرة واستئنافها عند المغادرة
+            if (wrapper) {
+                wrapper.addEventListener('mouseenter', () => {
+                    clearInterval(activitySlideInterval);
+                    const badge = document.getElementById('activities-status-badge');
+                    if (badge) {
+                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> متوقف مؤقتاً للمعاينة`;
+                        badge.className = 'inline-flex items-center gap-1.5 text-xs bg-slate-900 text-amber-300 px-3.5 py-1.5 rounded-full border border-amber-500/40';
+                    }
+                });
+                wrapper.addEventListener('mouseleave', () => {
+                    startActivityAutoSlide();
+                    const badge = document.getElementById('activities-status-badge');
+                    if (badge) {
+                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> يتحرك تلقائياً`;
+                        badge.className = 'inline-flex items-center gap-1.5 text-xs bg-slate-900 text-emerald-400 px-3.5 py-1.5 rounded-full border border-slate-700';
+                    }
+                });
+            }
+
+            startActivityAutoSlide();
+        }
+
+        function goToActivitySlide(index) {
+            const slides = document.querySelectorAll('#activities-slides .carousel-slide');
+            const dots = document.querySelectorAll('#activities-indicators button');
+            const counterEl = document.getElementById('activities-counter');
+
+            if (!slides.length) return;
+
+            currentActivitySlide = (index + slides.length) % slides.length;
+
+            if (counterEl) {
+                counterEl.textContent = `${currentActivitySlide + 1} / ${slides.length}`;
+            }
+
+            slides.forEach((slide, i) => {
+                if (i === currentActivitySlide) {
+                    slide.classList.remove('opacity-0', 'z-0', 'scale-105', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10', 'scale-100');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10', 'scale-100');
+                    slide.classList.add('opacity-0', 'z-0', 'scale-105', 'pointer-events-none');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentActivitySlide) {
+                    dot.className = 'h-2.5 w-8 rounded-full bg-amber-400 transition-all duration-300';
+                } else {
+                    dot.className = 'h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300';
+                }
+            });
+
+            resetActivityAutoSlide();
+        }
+
+        function nextActivitySlide() {
+            goToActivitySlide(currentActivitySlide + 1);
+        }
+
+        function prevActivitySlide() {
+            goToActivitySlide(currentActivitySlide - 1);
+        }
+
+        function startActivityAutoSlide() {
+            clearInterval(activitySlideInterval);
+            activitySlideInterval = setInterval(nextActivitySlide, 4500);
+        }
+
+        function resetActivityAutoSlide() {
+            clearInterval(activitySlideInterval);
+            startActivityAutoSlide();
+        }
+
+        // دوال نافذة تكبير الصور (Lightbox)
+        function openLightbox(index) {
+            const item = STUDENT_ACTIVITIES_DATA[index];
+            const lightbox = document.getElementById('image-lightbox');
+            if (!item || !lightbox) return;
+
+            document.getElementById('lightbox-img').src = item.image;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.description;
+            document.getElementById('lightbox-badge').textContent = `${index + 1} / ${STUDENT_ACTIVITIES_DATA.length}`;
+
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            clearInterval(activitySlideInterval);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('image-lightbox');
+            if (!lightbox) return;
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+            startActivityAutoSlide();
+        }
+
+        // إغلاق نافذة التكبير عند الضغط على زر Escape في لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // =====================================================================
+        // 4. منطق عرض الكتب والتصفية والبحث (Books Grid & Filtering)
+        // =====================================================================
+        let selectedCategory = 'الكل';
+        let searchQuery = '';
+
+        function initCategories() {
+            const filterContainer = document.getElementById('category-filters');
+            // استخراج التصنيفات الفريدة تلقائياً من قائمة الكتب
+            const categories = ['الكل', ...new Set(EBOOKS_DATA.map(book => book.category))];
+
+            filterContainer.innerHTML = categories.map(cat => `
+                <button 
+                    onclick="selectCategory('${cat}')"
+                    data-category="${cat}"
+                    class="category-btn shrink-0 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+                        cat === selectedCategory 
+                        ? 'bg-navy-900 text-amber-400 shadow-md' 
+                        : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                    }">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            
+            // تحديث مظهر الأزرار
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'category-btn shrink-0 px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-navy-900 text-amber-400 shadow-md';
+                } else {
+                    btn.className = 'category-btn shrink-0 px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+                }
+            });
+
+            renderBooks();
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('books-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            // تصفية الكتب حسب التصنيف وكلمة البحث
+            const filteredBooks = EBOOKS_DATA.filter(book => {
+                const matchesCategory = selectedCategory === 'الكل' || book.category === selectedCategory;
+                const matchesSearch = book.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      book.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      book.author.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filteredBooks.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filteredBooks.map(book => `
+                <article class="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <!-- صورة غلاف الكتاب -->
+                    <div class="relative h-56 overflow-hidden bg-slate-100">
+                        <img 
+                            src="${book.cover}" 
+                            onerror="this.src='https://placehold.co/600x400/1e293b/fbbf24?text=${encodeURIComponent(book.title)}'"
+                            alt="${book.title}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent opacity-60"></div>
+                        
+                        <!-- شارة التصنيف -->
+                        <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-xl bg-navy-900/85 backdrop-blur-md text-amber-400 text-xs font-bold shadow">
+                            ${book.category}
+                        </span>
+                    </div>
+
+                    <!-- محتوى البطاقة -->
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-xs text-slate-400 font-semibold mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-feather-pointed text-amber-500"></i>
+                            <span>${book.author}</span>
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-navy-900 mb-2.5 group-hover:text-amber-600 transition line-clamp-2">
+                            ${book.title}
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-grow">
+                            ${book.description}
+                        </p>
+
+                        <!-- زر فتح / تحميل الكتاب -->
+                        <a href="${book.url}" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-2xl bg-slate-100 group-hover:bg-navy-900 text-navy-900 group-hover:text-amber-400 font-bold text-sm transition-colors flex items-center justify-center gap-2 mt-auto">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>تصفح / تحميل الكتاب</span>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function resetFilters() {
+            selectedCategory = 'الكل';
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            initCategories();
+            renderBooks();
+        }
+
+        // مستمع حدث الكتابة في مربع البحث
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderBooks();
+        });
+
+        // =====================================================================
+        // 5. عداد الزوار الذكي (سحابي مع بديل محلي مضمون)
+        // =====================================================================
+        async function updateVisitorCounter() {
+            const headerCounterEl = document.getElementById('visitor-count');
+            const footerCounterEl = document.getElementById('footer-visitor-count');
+            
+            // مفتاح التخزين المحلي كبديل مضمون
+            const LOCAL_STORAGE_KEY = 'digital_library_visits_v1';
+            let localVisits = parseInt(localStorage.getItem(LOCAL_STORAGE_KEY) || '124', 10);
+
+            try {
+                // محاولة الاتصال بخدمة عداد سحابي مجاني (CounterAPI) لحساب الزوار الفعليين عبر الإنترنت
+                const response = await fetch('https://api.counterapi.dev/v1/edu-digital-library-ar/visits/up');
+                if (response.ok) {
+                    const data = await response.json();
+                    const count = data.count || (localVisits + 1);
+                    animateCounter(headerCounterEl, count);
+                    animateCounter(footerCounterEl, count);
+                    return;
+                }
+            } catch (error) {
+                // في حال عدم توفر الإنترنت أو حظر الخدمة، ننتقل بسلاسة للعداد المحلي
+                console.log('تم تفعيل العداد المحلي الاحتياطي');
+            }
+
+            // تحديث العداد المحلي
+            localVisits += 1;
+            localStorage.setItem(LOCAL_STORAGE_KEY, localVisits.toString());
+            animateCounter(headerCounterEl, localVisits);
+            animateCounter(footerCounterEl, localVisits);
+        }
+
+        // تأثير عدّ تصاعدي جميل للأرقام
+        function animateCounter(element, target) {
+            if (!element) return;
+            const duration = 1000;
+            const start = Math.max(0, target - 25);
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentVal = Math.floor(start + (target - start) * progress);
+                element.textContent = currentVal.toLocaleString('ar-EG');
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = target.toLocaleString('ar-EG');
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        // =====================================================================
+        // 6. وظيفة نسخ رابط الموقع ومشاركته مع الطلاب + إشعار مدمج
+        // =====================================================================
+        let toastTimeout;
+
+        function copyWebsiteLink() {
+            const currentUrl = window.location.href;
+            
+            // استخدام الطريقة المتوافقة مع جميع المتصفحات والإطارات
+            const tempInput = document.createElement('input');
+            tempInput.value = currentUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('تم نسخ رابط المكتبة بنجاح! يمكنك الآن إرساله إلى طلابك.');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 5000);
+        }
+
+        // =====================================================================
+        // تشغيل جميع المكونات عند تحميل الصفحة
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initCarousel();
+            initActivitiesCarousel();
+            initCategories();
+            renderBooks();
+            updateVisitorCounter();
+        });
+    </script>
+</body>
+</html>
